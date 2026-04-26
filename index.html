@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SEGA Pro - Your Smart Election Guide Assistant">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="author" content="SEGA Pro Team">
+    <title>SEGA Pro | Smart Election Guide Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Charts -->
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+    
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SEGAPRODEMO"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-SEGAPRODEMO'); // Replace with real Measurement ID if desired
+    </script>
+</head>
+<body>
+    <div id="alert-container"></div>
+    
+    <main class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-title">
+                <i class="ph ph-robot"></i>
+                <div>
+                    <h1>SEGA Pro</h1>
+                    <p>Smart Election Guide Assistant</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <span id="status-badge" class="status-badge"></span>
+                <!-- Custom Native Language Dropdown -->
+                <select class="custom-translate-dropdown notranslate" translate="no" onchange="triggerGoogleTranslate(this.value)" aria-label="Select Language">
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                    <option value="bn">Bengali</option>
+                    <option value="te">Telugu</option>
+                    <option value="mr">Marathi</option>
+                    <option value="ta">Tamil</option>
+                    <option value="ur">Urdu</option>
+                    <option value="gu">Gujarati</option>
+                    <option value="kn">Kannada</option>
+                    <option value="or">Odia</option>
+                    <option value="ml">Malayalam</option>
+                    <option value="pa">Punjabi</option>
+                    <option value="as">Assamese</option>
+                </select>
+                <!-- Hidden Google Translate Element -->
+                <div id="google_translate_element" style="display:none;"></div>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode">
+                    <i class="ph ph-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Progress Dashboard -->
+        <div class="dashboard">
+            <div class="progress-header">
+                <span class="progress-title">Your Journey Readiness</span>
+                <span id="progress-text" class="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Journey Tracker -->
+        <div class="journey-tracker">
+            <div class="step active" id="step-eligibility">
+                <div class="step-icon"><i class="ph ph-identification-card"></i></div>
+                <span class="step-label">Eligibility</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-registration">
+                <div class="step-icon"><i class="ph ph-file-text"></i></div>
+                <span class="step-label">Register</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-verification">
+                <div class="step-icon"><i class="ph ph-check-circle"></i></div>
+                <span class="step-label">Verify</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-voting">
+                <div class="step-icon"><i class="ph ph-envelope-simple"></i></div>
+                <span class="step-label">Vote</span>
+            </div>
+        </div>
+
+        <!-- Chat Interface -->
+        <div class="chat-container" id="chat-container">
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages will be injected here by JS -->
+            </div>
+            
+            <div class="chat-input-area">
+                <div id="quick-replies" class="quick-replies">
+                    <!-- Quick replies will be injected here -->
+                </div>
+                <form id="chat-form" class="chat-form">
+                    <input type="text" id="user-input" placeholder="Type a message or ask a question..." autocomplete="off" aria-label="Chat message input">
+                    <button type="button" id="voice-btn" class="icon-btn" title="Use Voice"><i class="ph ph-microphone"></i></button>
+                    <button type="submit" class="send-btn" title="Send Message"><i class="ph ph-paper-plane-right"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            Built for Election Awareness &bull; Secure &bull; No Data Stored
+        </footer>
+    </main>
+
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en', 
+                includedLanguages: 'en,hi,bn,te,mr,ta,ur,gu,kn,or,ml,pa,as' // Restrict to Indian languages
+            }, 'google_translate_element');
+        }
+
+        function triggerGoogleTranslate(langCode) {
+            const select = document.querySelector('.goog-te-combo');
+            if (select) {
+                select.value = langCode;
+                // Dispatch a robust change event so Google Translate catches it every time
+                select.dispatchEvent(new Event('change', { bubbles: true, cancelable: true }));
+            }
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
