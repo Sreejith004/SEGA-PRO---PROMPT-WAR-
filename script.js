@@ -608,7 +608,7 @@ function setupVoiceInput() {
         } else if (e.error === 'not-allowed') {
             showAlert("Microphone access blocked by browser.", "danger");
         } else {
-            showAlert("Microphone error. Please type instead.", "danger");
+            showAlert("Mic error: " + e.error + ". Please type.", "danger");
         }
     };
     recognition.onend = () => { dom.voiceBtn.style.color = ''; };
