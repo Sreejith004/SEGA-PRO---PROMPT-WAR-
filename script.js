@@ -601,9 +601,15 @@ function setupVoiceInput() {
         dom.voiceBtn.style.color = '';
         dom.chatForm.dispatchEvent(new Event('submit'));
     };
-    recognition.onerror = () => {
+    recognition.onerror = (e) => {
         dom.voiceBtn.style.color = '';
-        showAlert("Microphone error. Please type instead.", "danger");
+        if (e.error === 'no-speech') {
+            showAlert("Didn't catch that. Try speaking clearly.", "warning");
+        } else if (e.error === 'not-allowed') {
+            showAlert("Microphone access blocked by browser.", "danger");
+        } else {
+            showAlert("Microphone error. Please type instead.", "danger");
+        }
     };
     recognition.onend = () => { dom.voiceBtn.style.color = ''; };
 }
